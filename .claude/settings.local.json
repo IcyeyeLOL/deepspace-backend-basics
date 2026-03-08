@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(mkdir:*)",
+      "Bash(npm install:*)",
+      "Bash(gh auth:*)",
+      "Bash(git:*)",
+      "mcp__vercel__deploy_to_vercel",
+      "Bash(vercel:*)",
+      "Bash(curl:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "supabase"
+  ]
+}

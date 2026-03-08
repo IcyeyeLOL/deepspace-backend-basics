@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 // Replace this with your deployed Railway/Render URL after deployment
-const API_URL = 'https://your-api.up.railway.app';
+const API_URL = 'https://deepspace-backend-basics.vercel.app';
 
 export default function Widget() {
   const [name, setName] = useState('');
