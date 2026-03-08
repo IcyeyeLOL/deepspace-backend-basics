@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Widget Test</title>
+</head>
+<body>
+  <div id="widget" style="padding: 24px; font-family: sans-serif; max-width: 400px;">
+    <h2>DeepSpace Hello Widget</h2>
+    <input
+      id="nameInput"
+      type="text"
+      placeholder="Enter your name"
+      style="width: 100%; padding: 8px; margin-bottom: 12px; box-sizing: border-box;"
+    />
+    <br/>
+    <button id="btn">Say Hello</button>
+    <p id="result" style="color: green;"></p>
+    <p id="error" style="color: red;"></p>
+  </div>
+
+  <script>
+    const API_URL = 'https://deepspace-backend-basics.vercel.app';
+
+    document.getElementById('btn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim();
+      const result = document.getElementById('result');
+      const error = document.getElementById('error');
+      const btn = document.getElementById('btn');
+
+      if (!name) return;
+
+      btn.textContent = 'Calling API...';
+      btn.disabled = true;
+      result.textContent = '';
+      error.textContent = '';
+
+      try {
+        const res = await fetch(`${API_URL}/api/hello`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name }),
+        });
+
+        if (!res.ok) throw new Error('API request failed');
+
+        const data = await res.json();
+        result.textContent = data.message;
+      } catch (err) {
+        error.textContent = 'Failed to reach the API.';
+      } finally {
+        btn.textContent = 'Say Hello';
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('nameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btn').click();
+    });
+  </script>
+</body>
+</html>
