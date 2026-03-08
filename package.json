@@ -1,0 +1,6 @@
+{
+  "name": "deepspace-backend-basics",
+  "version": "1.0.0",
+  "description": "DeepSpace Backend Basics — Express API + Widget",
+  "type": "module"
+}
