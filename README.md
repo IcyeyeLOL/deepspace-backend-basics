@@ -2,11 +2,16 @@
 
 A multi-endpoint API deployed on Vercel, connected to a DeepSpace widget. Built as part of the DeepSpace Backend Basics assignment.
 
-## Live API
+## Live Links
 
-**Base URL:** `https://deepspace-backend-basics.vercel.app`
+| | |
+|---|---|
+| **API Base URL** | `https://deepspace-backend-basics.vercel.app` |
+| **GitHub Repo** | `https://github.com/IcyeyeLOL/deepspace-backend-basics` |
 
 ---
+
+## API Endpoints
 
 ### POST `/api/hello`
 
@@ -30,9 +35,7 @@ Accepts a name and returns a personalized greeting.
 
 ### GET `/api/joke`
 
-Fetches a random programming/general joke from the [JokeAPI](https://v2.jokeapi.dev). This endpoint acts as a middleware layer — the widget calls your backend, and your backend calls an external API.
-
-**Request:** No body required.
+Fetches a random joke from [JokeAPI](https://v2.jokeapi.dev). Your backend acts as a middleware layer — the widget calls your API, and your API calls an external service.
 
 **Response:**
 ```json
@@ -59,9 +62,19 @@ deepspace-backend-basics/
 │   └── joke.js        # GET — fetches joke from external API
 ├── widget/
 │   └── Widget.jsx     # React widget with two tabs for DeepSpace
+├── test.html          # Local browser test for both widget features
 ├── vercel.json        # Vercel deployment config
 └── README.md
 ```
+
+---
+
+## Widget Features
+
+- **Say Hello tab** — type your name, calls `/api/hello`, displays greeting
+- **Get a Joke tab** — fetches a random joke from your backend, reveals punchline on click
+
+---
 
 ## Tech Stack
 
@@ -70,24 +83,25 @@ deepspace-backend-basics/
 - **Frontend:** React (DeepSpace widget)
 - **Deployment:** Vercel
 
-## Widget Features
+---
 
-- **Say Hello tab** — type your name, calls `/api/hello`, displays greeting
-- **Get a Joke tab** — fetches a random joke from your backend, reveals punchline on click
+## Testing Locally
 
-## Running Locally
+Open `test.html` directly in your browser to test both widget features against the live API.
+
+Or run the Vercel dev server:
 
 ```bash
 npm install -g vercel
 vercel dev
 ```
 
-Test the hello endpoint:
-```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/hello" -Method POST -ContentType "application/json" -Body '{"name":"Kunle"}'
-```
+Test endpoints in PowerShell:
 
-Test the joke endpoint:
 ```powershell
+# Hello endpoint
+Invoke-RestMethod -Uri "http://localhost:3000/api/hello" -Method POST -ContentType "application/json" -Body '{"name":"Kunle"}'
+
+# Joke endpoint
 Invoke-RestMethod -Uri "http://localhost:3000/api/joke"
 ```
